@@ -1,0 +1,6 @@
+{
+  "name": "SchemeMatch",
+  "description": "Scholarship & Government Scheme Eligibility Checker for students and families in Karnataka and across India (Academic Year 2026–27).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

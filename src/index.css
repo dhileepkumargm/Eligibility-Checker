@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Hanken Grotesk", "Inter", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+    --font-display: "Hanken Grotesk", "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F6F9FC;
+    color: #0A2540;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  @page report {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  html[data-print-mode="report"] main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  html[data-print-mode="report"] .print-only {
+    display: none !important;
+  }
+
+  html[data-print-mode="report"] .report-zoom-shell {
+    zoom: 1 !important;
+    width: 210mm !important;
+    margin: 0 !important;
+  }
+
+  html[data-print-mode="report"] .report-page {
+    page: report;
+    display: flex !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  html[data-print-mode="report"] .report-page.hidden {
+    display: flex !important;
+  }
+
+  html[data-print-mode="report"] .report-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+/* Academic Report Template Sheet Geometry (CITech / VTU A4 Exact Match) */
+.report-page {
+  width: 210mm;
+  height: 297mm;
+  background-color: #FFFFFF;
+  color: #000000;
+  font-family: "Times New Roman", "Liberation Serif", Georgia, "Noto Sans Kannada", serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  scroll-margin-top: 176px;
+}
+
+.report-page h1,
+.report-page h2,
+.report-page h3 {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+.report-page.hidden {
+  display: none;
+}
+
+.report-front-page {
+  padding: 9mm 10mm;
+}
+
+.report-front-frame {
+  border: 2.5px solid #000000;
+  padding: 8mm 9mm 8mm 9mm;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.report-body-page {
+  padding: 10mm 17mm 10mm 19mm;
+}
+
+.report-prose p {
+  text-align: justify;
+  hyphens: none;
+  margin-bottom: 11px;
+}
+
+.report-prose ul,
+.report-prose ol {
+  margin-bottom: 10px;
+}
+
+.report-prose code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 8.8pt;
+}
+
+.report-eq {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0;
+  padding: 7px 14px;
+  border: 1px solid #CBD5E1;
+  background-color: #F8FAFC;
+  font-size: 10.5pt;
+}
+
+.report-eq-math {
+  flex: 1;
+  text-align: center;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.report-eq-num {
+  font-style: normal;
+  font-weight: bold;
+  font-size: 9.8pt;
+  color: #1E293B;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+.report-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 7.7pt;
+  line-height: 1.5;
+  background-color: #F8FAFC;
+  border: 1px solid #94A3B8;
+  border-left: 3px solid #1F4E79;
+  padding: 9px 12px;
+  margin: 10px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+  color: #0F172A;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.4pt;
+  line-height: 1.42;
+  text-align: left;
+}
+
+.report-table th,
+.report-table td {
+  border: 1px solid #1E293B;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+.report-table thead th {
+  background-color: #F1F5F9;
+  font-weight: bold;
+  color: #0F172A;
+}
+
+.report-table.report-table-compact {
+  font-size: 8.1pt;
+  line-height: 1.24;
+}
+
+.report-table.report-table-compact th,
+.report-table.report-table-compact td {
+  padding: 3.5px 6px;
+}
+
+/* Official CITech 2026–27 Community Project (1BCP308) Part A & Part B Rules */
+.report-cit-front-page {
+  padding: 10mm 11mm;
+}
+
+.report-cit-front-frame {
+  border: 2.2px solid #000000;
+  outline: 1px solid #000000;
+  outline-offset: -4.5px;
+  padding: 9mm 11mm 8mm 11mm;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.report-cit-body-page {
+  padding: 13mm 18mm 12mm 22mm;
+}
+
+.report-cit-rule {
+  height: 4.5px;
+  border-top: 2.2px solid #5C1A1B;
+  border-bottom: 1px solid #5C1A1B;
+  width: 100%;
+}
+
+.text-cit-purple {
+  color: #5B2C8E;
+}
+
+.text-cit-heading {
+  color: #2E5077;
+}
+
